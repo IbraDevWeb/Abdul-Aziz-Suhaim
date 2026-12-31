@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#102e28">
+  <meta name="description" content="Écoutez les récitations du Coran par Abdul Aziz Suhaim, même hors connexion.">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./styles.css">
+  <title>Suhaim • Écouter le Coran</title>
+</head>
+<body>
+  <a class="skip" href="#library">Aller aux sourates</a>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="./" aria-label="Suhaim, accueil"><img src="./icons/icon-192.png" alt="" width="43" height="43"><span>SUHAIM<small>LE CORAN À ÉCOUTER</small></span></a>
+      <div class="header-actions"><span id="network" class="network" role="status">En ligne</span><button id="install" class="btn outline">Installer <span aria-hidden="true">↗</span></button></div>
+    </header>
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-text"><span class="eyebrow">BIBLIOTHÈQUE DE RÉCITATIONS</span><h1 id="hero-title">Le Coran,<br>à tout moment.</h1><p>Cheikh Abdul Aziz Suhaim</p><p class="arabic hero-arabic" lang="ar" dir="rtl">عبد العزيز سحيم</p><div class="hero-meta"><span id="library-count">18 pistes</span><span class="dot"></span><span id="library-duration">3 h 08 min</span></div></div>
+        <div class="hero-art" aria-hidden="true"><div class="arch"><span class="ornament">۞</span><span lang="ar" dir="rtl">القرآن الكريم</span><span class="art-caption">AL-QUR'AN</span></div></div>
+      </section>
+      <div class="layout">
+        <section class="player panel" aria-label="Lecteur audio">
+          <div class="section-kicker"><span>LECTEUR AUDIO</span><span id="playing-status">Prêt à écouter</span></div>
+          <div class="current-art" aria-hidden="true"><span class="art-ring"></span><span class="art-ring inner"></span><span class="current-symbol">۞</span><span id="art-number">001</span></div>
+          <div class="current-text"><div class="arabic" id="current-arabic" lang="ar" dir="rtl">الفاتحة</div><h2 id="current-title">Al-Fatiha</h2><p id="current-meaning">L’ouverture</p></div>
+          <audio id="audio" preload="metadata" playsinline></audio>
+          <div class="timeline"><input id="seek" type="range" min="0" max="100" step="0.1" value="0" aria-label="Position de lecture"><div class="times"><span id="elapsed">0:00</span><span id="duration">0:59</span></div></div>
+          <div class="controls"><button id="back15" class="icon-btn" aria-label="Reculer de 15 secondes" title="Reculer de 15 secondes">↶<small>15</small></button><button id="prev" class="icon-btn" aria-label="Piste précédente" title="Piste précédente"></button><button id="play" class="play-main" aria-label="Lire"></button><button id="next" class="icon-btn" aria-label="Piste suivante" title="Piste suivante"></button><button id="forward15" class="icon-btn" aria-label="Avancer de 15 secondes" title="Avancer de 15 secondes">↷<small>15</small></button></div>
+          <div class="options"><button id="shuffle" class="option" aria-pressed="false" title="Lecture aléatoire"></button><button id="repeat" class="option" title="Mode de répétition"></button><button id="current-fav" class="option" aria-pressed="false" title="Favori"></button><label class="speed" title="Vitesse de lecture"><span class="sr-only">Vitesse de lecture</span><select id="speed"><option value="0.75">0,75×</option><option value="1">1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option><option value="2">2×</option></select></label></div>
+          <p id="player-note" class="player-note">Lecture continue dans l’ordre des sourates.</p>
+        </section>
+        <section class="library" id="library" aria-labelledby="library-title">
+          <div class="offline panel"><div class="offline-heading"><div class="offline-icon" id="offline-icon" aria-hidden="true"></div><div><h2>Écoute hors connexion</h2><p id="storage-text">Vérification des téléchargements…</p></div></div><progress id="offline-progress" max="18" value="0" aria-label="Pistes disponibles hors ligne"></progress><p id="download-status" class="download-status" role="status"></p><div class="offline-actions"><button id="download-all" class="btn primary">Tout télécharger</button><button id="cancel-download" class="btn outline hidden">Annuler</button><button id="clear-cache" class="btn subtle">Gérer / effacer</button></div></div>
+          <div class="library-heading"><div><span class="eyebrow dark">RÉCITATIONS</span><h2 id="library-title">Les sourates</h2></div><span id="results-count" class="muted"></span></div>
+          <div class="search-wrap"><span aria-hidden="true" id="search-icon"></span><input id="search" type="search" placeholder="Rechercher une sourate, un numéro…" aria-label="Rechercher une sourate"></div>
+          <div class="tabs" role="group" aria-label="Filtrer les pistes"><button class="tab active" data-filter="all" aria-pressed="true">Toutes</button><button class="tab" data-filter="favorites" aria-pressed="false">Favoris</button><button class="tab" data-filter="offline" aria-pressed="false">Hors ligne</button></div>
+          <div id="tracks" class="tracks"></div>
+        </section>
+      </div>
+    </main>
+    <footer><span>Abdul Aziz Suhaim · Récitations</span><span>Sans publicité · Sans compte · Stockage local</span></footer>
+  </div>
+  <dialog id="install-dialog"><div class="dialog-body"><h2>Installer Suhaim</h2><p>Sur iPhone ou iPad : ouvrez cette page dans Safari, touchez Partager, puis « Sur l’écran d’accueil » (ou « Ajouter à l’écran d’accueil »).</p><p>Sur Android ou ordinateur : ouvrez le menu du navigateur et choisissez « Installer l’application » ou « Ajouter à l’écran d’accueil », si proposé.</p><p>Après installation, téléchargez les pistes et vérifiez leur disponibilité avant de couper Internet.</p><form method="dialog"><button class="btn primary">Compris</button></form></div></dialog>
+  <dialog id="storage-dialog"><div class="dialog-body"><h2>Stockage hors ligne</h2><p id="storage-detail"></p><p>Effacer les audios téléchargés ne supprime ni les favoris, ni les préférences. Une connexion sera nécessaire pour télécharger à nouveau.</p><div class="dialog-actions"><form method="dialog"><button class="btn outline">Fermer</button></form><button class="btn danger" id="confirm-clear">Effacer les audios</button></div></div></dialog>
+  <div id="toast" class="toast" role="status" hidden></div>
+  <noscript>Activez JavaScript pour utiliser le lecteur et les téléchargements hors ligne.</noscript>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
